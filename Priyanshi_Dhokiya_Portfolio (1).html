@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Priyanshi Dhokiya — Cybersecurity Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0A0E1A;
+    --surface: #111827;
+    --card: #1A2235;
+    --border: #1E2D45;
+    --accent: #00D4FF;
+    --accent2: #7C3AED;
+    --green: #00E5A0;
+    --text: #E8EDF5;
+    --muted: #8A96A8;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-display);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10, 14, 26, 0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--accent);
+    letter-spacing: 0.05em;
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    transition: color 0.2s;
+    letter-spacing: 0.03em;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 6rem 2rem 4rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .hero-content { max-width: 700px; }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--green);
+    background: rgba(0, 229, 160, 0.08);
+    border: 1px solid rgba(0, 229, 160, 0.2);
+    padding: 0.4rem 0.9rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .hero-tag::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+  }
+
+  .accent-text { color: var(--accent); }
+
+  .hero-subtitle {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    max-width: 580px;
+    line-height: 1.7;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .stat { display: flex; flex-direction: column; }
+  .stat-number {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 0.2rem;
+  }
+
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: var(--bg);
+  }
+  .btn-primary:hover { background: #33DDFF; transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* SECTIONS */
+  section { padding: 5rem 2rem; max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.75rem;
+  }
+
+  h2 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 1rem;
+  }
+
+  .section-divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0 2rem;
+  }
+
+  /* SKILLS */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .skill-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+
+  .skill-icon {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .skill-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.75rem;
+  }
+
+  .tag {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--accent);
+    background: rgba(0, 212, 255, 0.08);
+    border: 1px solid rgba(0, 212, 255, 0.15);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+  }
+
+  /* PROJECTS */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.75rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .project-card:hover { border-color: var(--accent2); transform: translateY(-2px); }
+
+  .project-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .project-card:hover::before { opacity: 1; }
+
+  .project-badge {
+    display: inline-block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--accent2);
+    background: rgba(124, 58, 237, 0.1);
+    border: 1px solid rgba(124, 58, 237, 0.2);
+    padding: 0.2rem 0.6rem;
+    border-radius: 4px;
+    margin-bottom: 0.75rem;
+  }
+
+  .project-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+
+  .project-desc {
+    font-size: 0.875rem;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .project-metric {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--green);
+    background: rgba(0, 229, 160, 0.08);
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+    margin-top: 0.5rem;
+  }
+
+  /* EXPERIENCE */
+  .exp-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 2rem;
+    margin-top: 2.5rem;
+    padding-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .exp-item:last-child { border-bottom: none; }
+
+  .exp-date {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    padding-top: 0.2rem;
+    line-height: 1.6;
+  }
+
+  .exp-role {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .exp-company {
+    font-size: 0.875rem;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+    margin-top: 0.1rem;
+  }
+
+  .exp-points { list-style: none; }
+  .exp-points li {
+    font-size: 0.875rem;
+    color: var(--muted);
+    padding: 0.2rem 0;
+    padding-left: 1rem;
+    position: relative;
+    line-height: 1.6;
+  }
+  .exp-points li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+    font-size: 0.75rem;
+  }
+
+  /* CERTS */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-top: 2.5rem;
+  }
+
+  .cert-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: border-color 0.2s;
+  }
+  .cert-card:hover { border-color: var(--green); }
+
+  .cert-icon {
+    font-size: 1.75rem;
+    flex-shrink: 0;
+  }
+
+  .cert-name {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+
+  .cert-issuer {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  .cert-date {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--green);
+    margin-top: 0.4rem;
+  }
+
+  /* CONTACT */
+  .contact-section {
+    text-align: center;
+    padding: 5rem 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .contact-section p {
+    color: var(--muted);
+    margin-bottom: 2rem;
+    font-size: 1rem;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  /* FOOTER */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 640px) {
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .hero-stats { gap: 1.5rem; }
+    nav { padding: 1rem; }
+    .nav-links { gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">priyanshi.dhokiya</div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">Available for opportunities</div>
+    <h1>Priyanshi<br><span class="accent-text">Dhokiya</span></h1>
+    <p class="hero-subtitle">
+      M.S. Cybersecurity Graduate · AWS Certified Security Specialist · Builder of live threat intelligence and AI-powered security tools. Passionate about making cybersecurity accessible to the next generation.
+    </p>
+    <div class="hero-stats">
+      <div class="stat">
+        <span class="stat-number">3.7</span>
+        <span class="stat-label">GPA</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">98.74%</span>
+        <span class="stat-label">Phishing Detector Accuracy</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">82K</span>
+        <span class="stat-label">Emails Trained On</span>
+      </div>
+      <div class="stat">
+        <span class="stat-number">AWS</span>
+        <span class="stat-label">Security Specialty Cert</span>
+      </div>
+    </div>
+    <div class="hero-actions">
+      <a href="mailto:piadhokiya143@gmail.com" class="btn btn-primary">Get In Touch</a>
+      <a href="https://linkedin.com/in/priyanshi-dhokiya" class="btn btn-outline" target="_blank">LinkedIn ↗</a>
+      <a href="https://github.com/priya482" class="btn btn-outline" target="_blank">GitHub ↗</a>
+    </div>
+  </div>
+</div>
+
+<hr class="section-divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">// expertise</div>
+  <h2>Technical Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-icon">🛡️</div>
+      <div class="skill-title">SOC & Threat Detection</div>
+      <p style="font-size:0.85rem;color:var(--muted)">Alert triage, threat hunting, incident response, log correlation, runbook development</p>
+      <div class="skill-tags">
+        <span class="tag">Splunk</span>
+        <span class="tag">IBM QRadar</span>
+        <span class="tag">Elastic SIEM</span>
+        <span class="tag">MS Defender</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">☁️</div>
+      <div class="skill-title">Cloud Security (AWS)</div>
+      <p style="font-size:0.85rem;color:var(--muted)">Multi-account hardening, CIS Benchmarks, least privilege, zero-trust architecture</p>
+      <div class="skill-tags">
+        <span class="tag">IAM</span>
+        <span class="tag">GuardDuty</span>
+        <span class="tag">CloudTrail</span>
+        <span class="tag">Security Hub</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🔍</div>
+      <div class="skill-title">Vulnerability Management</div>
+      <p style="font-size:0.85rem;color:var(--muted)">Full lifecycle from scanning to remediation tracking and risk prioritization</p>
+      <div class="skill-tags">
+        <span class="tag">Nessus</span>
+        <span class="tag">Qualys</span>
+        <span class="tag">OpenVAS</span>
+        <span class="tag">CVSS v3</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">💻</div>
+      <div class="skill-title">Ethical Hacking & Pen Testing</div>
+      <p style="font-size:0.85rem;color:var(--muted)">Network recon, exploitation, web application security testing, OWASP Top 10</p>
+      <div class="skill-tags">
+        <span class="tag">Nmap</span>
+        <span class="tag">Metasploit</span>
+        <span class="tag">Burp Suite</span>
+        <span class="tag">Kali Linux</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-title">Security Automation</div>
+      <p style="font-size:0.85rem;color:var(--muted)">Log parsing, alert correlation, ML-powered detection, automated reporting pipelines</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">PowerShell</span>
+        <span class="tag">Bash</span>
+        <span class="tag">SQL</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-icon">📋</div>
+      <div class="skill-title">Frameworks & Compliance</div>
+      <p style="font-size:0.85rem;color:var(--muted)">Risk assessment, audit documentation, vendor reviews, compliance reporting</p>
+      <div class="skill-tags">
+        <span class="tag">NIST CSF</span>
+        <span class="tag">ISO 27001</span>
+        <span class="tag">MITRE ATT&CK</span>
+        <span class="tag">PCI DSS</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">// built from scratch</div>
+  <h2>Live Security Projects</h2>
+  <div class="projects-grid">
+
+    <div class="project-card">
+      <div class="project-badge">THREAT INTELLIGENCE</div>
+      <div class="project-title">ThreatScope</div>
+      <p class="project-desc">Real-time threat intelligence platform that queries VirusTotal and AbuseIPDB APIs, calculates dynamic risk scores, and generates MITRE ATT&CK-mapped incident reports with automated IOC enrichment.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">MITRE ATT&CK</span>
+        <span class="tag">IOC Analysis</span>
+      </div>
+      <div class="project-metric">⚡ Live threat detection · Real-time risk scoring</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-badge">AI / MACHINE LEARNING</div>
+      <div class="project-title">AI Phishing Detector</div>
+      <p class="project-desc">Random Forest model trained on 82,000 emails with feature extraction pipeline analyzing headers, URL patterns, sender reputation, and payload content using TF-IDF vectorization and scikit-learn.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">scikit-learn</span>
+        <span class="tag">Random Forest</span>
+        <span class="tag">NLP</span>
+      </div>
+      <div class="project-metric">✅ 98.74% accuracy on 82,000 emails</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-badge">INCIDENT RESPONSE</div>
+      <div class="project-title">Incident Response Analyzer</div>
+      <p class="project-desc">Python security tool that detects six attack patterns including brute force, privilege escalation, and after-hours access. Maps all findings to MITRE ATT&CK and generates timestamped automated incident reports.</p>
+      <div class="skill-tags">
+        <span class="tag">Python</span>
+        <span class="tag">MITRE ATT&CK</span>
+        <span class="tag">Log Analysis</span>
+        <span class="tag">Automation</span>
+      </div>
+      <div class="project-metric">🔎 6 attack patterns detected automatically</div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-badge">CLOUD SECURITY</div>
+      <div class="project-title">AWS Security Hardening</div>
+      <p class="project-desc">End-to-end hardening of a multi-account AWS environment. Configured IAM least privilege, enforced MFA, enabled GuardDuty and CloudTrail across all regions, aligned to CIS Benchmarks with audit-ready documentation.</p>
+      <div class="skill-tags">
+        <span class="tag">AWS IAM</span>
+        <span class="tag">GuardDuty</span>
+        <span class="tag">CloudTrail</span>
+        <span class="tag">CIS Benchmarks</span>
+      </div>
+      <div class="project-metric">🔒 CIS Benchmarks compliant · Audit-ready</div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">// background</div>
+  <h2>Experience & Education</h2>
+
+  <div class="exp-item">
+    <div class="exp-date">Jan 2024<br>May 2026</div>
+    <div>
+      <div class="exp-role">Cybersecurity Research Analyst</div>
+      <div class="exp-company">Saint Louis University · St. Louis, MO</div>
+      <ul class="exp-points">
+        <li>Monitored security alerts using Splunk SIEM and IBM QRadar — alert triage, threat hunting, incident escalation</li>
+        <li>Conducted vulnerability assessments with Nessus and Qualys; validated with CVSS v3 scoring</li>
+        <li>Executed full incident response lifecycle across Windows, Mac OS, and Linux</li>
+        <li>Performed digital forensic investigations using Autopsy and FTK</li>
+        <li>Designed IAM framework with least-privilege, RBAC, and access certification mapped to NIST 800-53</li>
+        <li>Produced audit-ready documentation for HIPAA, PCI DSS, ISO 27001, and NIST CSF compliance</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-date">May 2026</div>
+    <div>
+      <div class="exp-role">M.S. in Cybersecurity · GPA 3.7</div>
+      <div class="exp-company">Saint Louis University · St. Louis, MO</div>
+      <ul class="exp-points">
+        <li>Network Security, Ethical Hacking, Digital Forensics, Incident Response, Cryptography, Cloud Security</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="exp-item">
+    <div class="exp-date">May 2023</div>
+    <div>
+      <div class="exp-role">B.S. in Computer Science & Information Technology</div>
+      <div class="exp-company">Gujarat University · Gujarat, India</div>
+      <ul class="exp-points">
+        <li>Networking, database systems, operating systems, secure software development</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-label">// credentials</div>
+  <h2>Certifications</h2>
+  <div class="certs-grid">
+    <div class="cert-card">
+      <div class="cert-icon">☁️</div>
+      <div>
+        <div class="cert-name">AWS Certified Security – Specialty</div>
+        <div class="cert-issuer">Amazon Web Services</div>
+        <div class="cert-date">April 2026</div>
+      </div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon">🔐</div>
+      <div>
+        <div class="cert-name">Google Cybersecurity Certificate</div>
+        <div class="cert-issuer">Google / Coursera</div>
+        <div class="cert-date">Completed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- CONTACT -->
+<div class="contact-section" id="contact">
+  <div class="section-label">// let's connect</div>
+  <h2>Get In Touch</h2>
+  <p>Open to cybersecurity roles, volunteer teaching opportunities, and meaningful collaborations. Based in St. Louis, MO — available remotely or for relocation.</p>
+  <div class="contact-links">
+    <a href="mailto:piadhokiya143@gmail.com" class="btn btn-primary">piadhokiya143@gmail.com</a>
+    <a href="https://linkedin.com/in/priyanshi-dhokiya" class="btn btn-outline" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/priya482" class="btn btn-outline" target="_blank">GitHub ↗</a>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 Priyanshi Dhokiya · Built with purpose · piadhokiya143@gmail.com</p>
+</footer>
+
+</body>
+</html>
